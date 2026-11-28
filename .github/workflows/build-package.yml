@@ -23,7 +23,8 @@ on:
       executable:
         description: >-
           Executable to check after the build, relative to the install prefix:
-          it must exist and have no unresolved shared libraries.
+          it must exist and have no unresolved shared libraries other than the
+          NVIDIA driver's (libcuda, NVML), which runners lack.
         required: false
         type: string
         default: ""
@@ -184,7 +185,10 @@ jobs:
         run: |
           exe="${PREFIX}/${EXECUTABLE}"
           if [ ! -x "${exe}" ]; then echo "Missing executable ${exe}" >&2; exit 1; fi
-          if ldd "${exe}" | grep "not found"; then exit 1; fi
+          # NVIDIA driver libraries never come from Spack, and runners have no driver
+          if ldd "${exe}" | grep "not found" | grep -vE "lib(cuda|nvidia-ml)\.so"; then
+            exit 1
+          fi
 
       - name: Smoke test
         if: inputs.smoke-test != ''
