@@ -76,7 +76,7 @@ With Spack available:
 spack repo add spack_pkgs/spack_repo/ukri_bench
 spack audit packages bench-dolfinx benchmark-flamegpu nemo
 spack spec bench-dolfinx
-spack spec benchmark-flamegpu
+spack spec benchmark-flamegpu +cuda cuda_arch=90
 spack spec nemo +openmp
 ```
 

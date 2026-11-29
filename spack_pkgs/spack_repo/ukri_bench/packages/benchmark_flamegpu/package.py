@@ -10,7 +10,8 @@ from spack.package import *
 
 
 class BenchmarkFlamegpu(CMakePackage, CudaPackage, ROCmPackage):
-    "A benchmark using FLAMEGPU2 as part of the UKRI living benchmarks project (https://ukri-bench.github.io)"
+    """A benchmark using FLAMEGPU2, part of the UKRI Living Benchmarks
+    (https://ukri-bench.github.io)."""
 
     homepage = "https://github.com/ukri-bench/benchmark-flamegpu"
     git = "https://github.com/ukri-bench/benchmark-flamegpu.git"
@@ -51,6 +52,7 @@ class BenchmarkFlamegpu(CMakePackage, CudaPackage, ROCmPackage):
 
     # Enforce cuda_arch must be set, for consistency between +cuda and +rocm
     conflicts("cuda_arch=none", when="+cuda", msg="CUDA architecture is required")
+    conflicts("amdgpu_target=none", when="+rocm", msg="AMD GPU target is required")
 
     # Must have one of the +cuda or +rocm variant enabled (no CPU builds)
     requires(
@@ -77,7 +79,7 @@ class BenchmarkFlamegpu(CMakePackage, CudaPackage, ROCmPackage):
     resource(
         name="flamegpu2",
         git="https://github.com/FLAMEGPU/FLAMEGPU2.git",
-        tag="4fa74199ad0623642b51c9e49fad3884c23f5419",  # amdgpu support commit in master
+        commit="4fa74199ad0623642b51c9e49fad3884c23f5419",  # amdgpu support commit in master
         destination="spack-resources",
         placement="flamegpu2",
     )
@@ -88,7 +90,6 @@ class BenchmarkFlamegpu(CMakePackage, CudaPackage, ROCmPackage):
     # GPU-agnostic transitive dependencies from flamegpu2
     # depends_on("nlohmann-json@3.11.3:") # duplicate, commented out until separated.
     depends_on("tinyxml2@9.0.0:")
-    depends_on("git", type="build")
     # CUDA only transitive dependencies from flamegpu2
     with when("+cuda"):
         # cccl is part of (relevant) CUDA versions, but also has a separate upstream spack package

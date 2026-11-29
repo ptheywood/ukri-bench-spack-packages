@@ -22,7 +22,8 @@ packages:
     require:
       - target=x86_64_v3
       - "~llvm"
-  # ROCm release: every ROCm package in the bench-dolfinx +rocm graph
+  # ROCm release: every ROCm package in the bench-dolfinx and benchmark-flamegpu
+  # +rocm graphs
   hip: &rocm
     require:
       - target=x86_64_v3
@@ -39,3 +40,7 @@ packages:
   rocthrust: *rocm
   rocprofiler-register: *rocm
   roctracer-dev-api: *rocm
+  hipcub: *rocm
+  hiprand: *rocm
+  rocrand: *rocm
+  rocm-smi-lib: *rocm

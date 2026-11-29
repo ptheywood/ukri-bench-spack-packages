@@ -30,9 +30,11 @@ jobs:
       fail-fast: false
       matrix:
         spec:
-          # CUDA 13 (gcc 15 conflicts with cuda@:12.9); builtin
+          # Spack picks 0.1.0 for a plain `benchmark-flamegpu`, so main is listed explicitly
           - benchmark-flamegpu +cuda cuda_arch=90
           - benchmark-flamegpu +rocm amdgpu_target=gfx90a
+          - benchmark-flamegpu@main +cuda cuda_arch=90
+          - benchmark-flamegpu@main +rocm amdgpu_target=gfx90a
     permissions:
       contents: read
       packages: write # push to the OCI build cache
